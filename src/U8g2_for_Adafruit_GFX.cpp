@@ -735,3 +735,15 @@ int16_t U8G2_FOR_ADAFRUIT_GFX::getUTF8Width(const char *str)
   return w;
 }
 
+void U8G2_FOR_ADAFRUIT_GFX::drawBox(int16_t x, int16_t y, int16_t w, int16_t h) {
+  if (u8g2.gfx) {
+    u8g2.gfx->fillRect(x, y, w, h, u8g2.font_decode.fg_color);
+  }
+}
+
+void U8G2_FOR_ADAFRUIT_GFX::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1) {
+  if (u8g2.gfx) {
+    u8g2.gfx->drawLine(x0, y0, x1, y1, u8g2.font_decode.fg_color);
+  }
+}
+

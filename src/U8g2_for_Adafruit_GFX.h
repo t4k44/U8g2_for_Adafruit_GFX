@@ -169,6 +169,9 @@ class U8G2_FOR_ADAFRUIT_GFX : public Print {
     int16_t drawStr(int16_t x, int16_t y, const char *s)
       { return u8g2_DrawStr(&u8g2, x, y, s); } 
 
+    void drawBox(int16_t x, int16_t y, int16_t w, int16_t h);
+    void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
+
     int16_t drawUTF8(int16_t x, int16_t y, const char *str);
     int16_t getUTF8Width(const char *str);
     
