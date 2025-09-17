@@ -174,7 +174,10 @@ class U8G2_FOR_ADAFRUIT_GFX : public Print {
 
     int16_t drawUTF8(int16_t x, int16_t y, const char *str);
     int16_t getUTF8Width(const char *str);
-    
+    void drawFrame(int16_t x, int16_t y, int16_t w, int16_t h); // 枠線 (1px)
+    void drawFrameEx(int16_t x, int16_t y, int16_t w, int16_t h, int16_t thickness); // 枠線 (太さ指定)
+    void drawXBM(int16_t x, int16_t y, int16_t w, int16_t h, const uint8_t *bitmap); // 1bppビットマップ (MSB first, XBM 互換)
+    void drawBitmap1bpp(int16_t x, int16_t y, int16_t w, int16_t h, const uint8_t *bitmap, bool opaque = false); // 1bppビットマップ (前景のみ or 前景+背景の不透明描画)
 
     uint16_t utf8_next(uint8_t b);
 

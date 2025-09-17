@@ -747,3 +747,40 @@ void U8G2_FOR_ADAFRUIT_GFX::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t
   }
 }
 
+// 1px 枠線
+void U8G2_FOR_ADAFRUIT_GFX::drawFrame(int16_t x, int16_t y, int16_t w, int16_t h) {
+  if (u8g2.gfx) {
+    u8g2.gfx->drawRect(x, y, w, h, u8g2.font_decode.fg_color);
+  }
+}
+
+// 太さ指定の枠線 (外側に広げず内側に重ねる簡易実装)
+void U8G2_FOR_ADAFRUIT_GFX::drawFrameEx(int16_t x, int16_t y, int16_t w, int16_t h, int16_t t) {
+  if (!u8g2.gfx || t <= 0) return;
+  // t 本の長方形を内側に重ねて描画
+  for (int16_t i = 0; i < t; ++i) {
+    u8g2.gfx->drawRect(x + i, y + i, w - i - i, h - i - i, u8g2.font_decode.fg_color);
+  }
+}
+
+// XBM 形式 (MSB first 1bpp) を想定
+void U8G2_FOR_ADAFRUIT_GFX::drawXBM(int16_t x, int16_t y, int16_t w, int16_t h, const uint8_t *bitmap) {
+  if (u8g2.gfx) {
+    // Adafruit_GFX の XBM 用APIに合わせる
+    u8g2.gfx->drawXBitmap(x, y, bitmap, w, h, u8g2.font_decode.fg_color);
+  }
+}
+
+// 1bpp 汎用 (opaque=false: 前景のみ; opaque=true: 前景+背景で不透明描画)
+void U8G2_FOR_ADAFRUIT_GFX::drawBitmap1bpp(int16_t x, int16_t y, int16_t w, int16_t h,
+                                           const uint8_t *bitmap, bool opaque) {
+  if (!u8g2.gfx) return;
+  if (opaque) {
+    // 背景色も塗る不透明描画
+    u8g2.gfx->drawBitmap(x, y, bitmap, w, h, u8g2.font_decode.fg_color, u8g2.font_decode.bg_color);
+  } else {
+    // 前景色のみ (背景は透過扱い)
+    u8g2.gfx->drawBitmap(x, y, bitmap, w, h, u8g2.font_decode.fg_color);
+  }
+}
+
